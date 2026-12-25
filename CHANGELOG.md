@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `several-regions`: the UK & Ireland's raw board and one board for a list of international regions, joined on the
+  event id, with the highest price for each bet and the bookmaker and region it came from. A bet is named by its
+  `side`, the team or player it is about, its line and what the line counts, so two different bets never share a line.
 - `in-play-odds-in-python`: follows one football event from before kick-off into play. Each read of the event
   route with `inPlay=include` prints the time, `in_play` and every venue's match result (`h2h`) price, and says
   once when the event goes in play, under the same event id. It takes `--region`, and a free `quote=true` price
@@ -25,10 +28,6 @@
   least money available at the lay price, and its sheet is named once, in Settings.
 - Both Google Sheets workflows try each API call three times, then stop with the status, the API's error code
   and request id and what to do, leaving the sheet unchanged.
-- `val-town-price-drops`: a Val Town cron val in TypeScript that keeps the last price of each bookmaker outcome
-  in the val's blob storage and sends the drops of `DROP_PERCENT` or more since the last run in one message, by
-  email or to a webhook (`ALERT_WEBHOOK_URL`). The key comes from the val's environment variables, and a free
-  `quote=true` price check against `MAX_TOKENS_PER_RUN` comes before each read.
 - `n8n-oddsmatcher-sheets` and `n8n-price-moves-telegram`: two n8n workflows on the HTTP Request node, with
   the key in a Header Auth credential and a free `quote=true` price check against a cap before each read. The
   first adds or updates one Google Sheets row per bookmaker back price beside the lowest exchange lay, rated
