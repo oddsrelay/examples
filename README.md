@@ -82,6 +82,7 @@ The second line runs the n8n workflows' Code nodes on the same fixtures (Node.js
 - [oddsrelay-sheets](https://github.com/oddsrelay/oddsrelay-sheets): formulas and a template spreadsheet for Google Sheets
 - [odds-board](https://github.com/oddsrelay/odds-board): an odds board with price alerts, to run under your own name. A recorded day plays with no key
 - [arbitrage-betting-finder](https://github.com/oddsrelay/arbitrage-betting-finder): arbitrage between bookmakers, price drops and extra places. A recorded day runs with no key
+- [uk-horse-racing-odds](https://github.com/oddsrelay/uk-horse-racing-odds): UK and Irish horse racing odds as CSV files. A recorded day needs no key, and a Python program writes today's
 - [Libraries and tools](https://oddsrelay.io/docs/libraries), the [docs](https://oddsrelay.io/docs), the [API reference](https://oddsrelay.io/docs/reference) and the [OpenAPI file](https://api.oddsrelay.io/v2/openapi.json)
 - Contact: hello@oddsrelay.io
 
