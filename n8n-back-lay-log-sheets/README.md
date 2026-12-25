@@ -32,7 +32,7 @@ scheduled run tries again.
 | `sport` | A sport key as `/v2/sports` lists it (`soccer`); used when `competitions` is empty |
 | `competitions` | Competition keys, comma-separated: an event's `competition_key`, as `/v2/sports` lists them |
 | `markets` | Market keys, comma-separated (`h2h` is the match result) |
-| `bookmakers`, `exchanges` | Venue keys, comma-separated, as `/v2/bookmakers` lists them; every venue if left empty |
+| `bookmakers`, `exchanges` | Venue keys, comma-separated, as `/v2/bookmakers` lists them. Name at least one in each: a list left empty is refused. For every venue, delete that parameter in **Check the price** and **Read the matched board**, and raise `maxTokensPerRun`, because it costs more |
 | `commissionPercent` | Your exchange commission, for the second rating |
 | `minRating` | The lowest rating after commission that is logged |
 | `minLayAvailable` | The least money available at the lay price; a lay with less gives way to the next lowest |
