@@ -80,6 +80,8 @@ The second line runs the n8n workflows' Code nodes on the same fixtures (Node.js
 - [oddsrelay-r](https://github.com/oddsrelay/oddsrelay-r): the R client
 - [oddsrelay-mcp](https://github.com/oddsrelay/oddsrelay-mcp): an MCP server that gives Claude, Cursor and other AI assistants read access, with a token cap
 - [oddsrelay-sheets](https://github.com/oddsrelay/oddsrelay-sheets): formulas and a template spreadsheet for Google Sheets
+- [odds-board](https://github.com/oddsrelay/odds-board): an odds board with price alerts, to run under your own name. A recorded day plays with no key
+- [arbitrage-betting-finder](https://github.com/oddsrelay/arbitrage-betting-finder): arbitrage between bookmakers, price drops and extra places. A recorded day runs with no key
 - [Libraries and tools](https://oddsrelay.io/docs/libraries), the [docs](https://oddsrelay.io/docs), the [API reference](https://oddsrelay.io/docs/reference) and the [OpenAPI file](https://api.oddsrelay.io/v2/openapi.json)
 - Contact: hello@oddsrelay.io
 
