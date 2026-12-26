@@ -56,8 +56,8 @@ def main() -> None:
             time.sleep(args.every)
         events = get("/v2/odds/raw", params)[2]["data"]
         now = datetime.now(timezone.utc).strftime("%H:%M:%S")
-        if not events:  # a free reply: the market is suspended everywhere, or the event has left the board
-            print(f"{now}  no venue quotes {MARKET} on {event_id} now")
+        if not events:  # a free reply
+            print(f"{now}  no {MARKET} prices for {event_id} now: suspended, over, or not an id on the board")
             continue
         event = events[0]
         in_play = event.get("in_play", False)

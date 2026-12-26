@@ -53,7 +53,7 @@ class InPlayTest(unittest.TestCase):
 
     def test_a_read_with_no_event_is_said_and_the_loop_goes_on(self):
         lines, _ = run([state(False), None, state(True)], "--polls", "3")
-        self.assertIn("no venue quotes h2h", lines[1])
+        self.assertIn("no h2h prices", lines[1])
         self.assertTrue(any("gone in play" in line for line in lines[2:]))
 
     def test_prices_line_names_every_venue_on_h2h(self):
