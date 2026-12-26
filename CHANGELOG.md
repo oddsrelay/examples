@@ -2,12 +2,15 @@
 
 ## Unreleased
 
+- Every printed command names its markets, as a call that names none pays for every market in the feed. `several-regions`
+  takes `--markets`, `h2h` when left out, and `in-play-odds-in-python` reads the raw board with the event's id and
+  `markets=h2h`, where it read the event route and paid for every market.
 - `several-regions`: the UK & Ireland's raw board and one board for a list of international regions, joined on the
   event id, with the highest price for each bet and the bookmaker and region it came from. A bet is named by its
   `side`, the team or player it is about, its line and what the line counts, so two different bets never share a line.
-- `in-play-odds-in-python`: follows one football event from before kick-off into play. Each read of the event
-  route with `inPlay=include` prints the time, `in_play` and every venue's match result (`h2h`) price, and says
-  once when the event goes in play, under the same event id. It takes `--region`, and a free `quote=true` price
+- `in-play-odds-in-python`: follows one football event from before kick-off into play. Each read with
+  `inPlay=include` prints the time, `in_play` and every venue's match result (`h2h`) price, and says once when the
+  event goes in play, under the same event id. It takes `--region`, and a free `quote=true` price
   check against `--max-tokens` comes before the reads.
 - The three n8n workflows send `region=uk` on every OddsRelay request, so an account whose home region is another
   one is not refused (`region_required`).

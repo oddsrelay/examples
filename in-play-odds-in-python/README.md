@@ -4,6 +4,9 @@ Follows one football event from before kick-off into play: each read prints the 
 (`in_play`), and every venue's price on the match result (`h2h`) market. The event keeps its id at kick-off, so the
 same loop keeps reading it.
 
+It reads the raw board with `eventIds` and `markets=h2h`. The event route, `/v2/odds/event/{id}`, takes no `markets`,
+so each read of it pays for all of them.
+
 ## Run
 
 ```sh

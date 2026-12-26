@@ -14,13 +14,13 @@ whichever is longer, and it waits out any `429` for as long as `Retry-After` say
 
 ```sh
 export ODDSRELAY_KEY="your API key"
-python3 main.py --sports tennis
+python3 main.py --sports soccer_english_premier_league --markets h2h --bookmakers bet365 --exchanges smarkets
 ```
 
 | Option | What it does |
 |---|---|
 | `--board` | Any matched board: `standard` (the default), `2up`, `dutching`, `each-way`, `extra-place`, `bog` |
-| `--sports`, `--bookmakers`, `--exchanges`, `--markets` | Filters, passed to the API as given (comma-separated keys) |
+| `--sports`, `--bookmakers`, `--exchanges`, `--markets` | Filters, passed to the API as given (comma-separated keys). On `standard` and `dutching`, a call with no `--markets` pays for every market in the feed. On `standard`, horse racing has `win`, not `h2h` |
 | `--region` | One region code, passed as given; the matched boards are served for `uk` only (any other code is 403 `product_not_in_region`) |
 | `--every` | Seconds between polls, your choice |
 | `--polls` | How many requests to make |

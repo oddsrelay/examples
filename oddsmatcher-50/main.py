@@ -1,7 +1,8 @@
 """An oddsmatcher in about 50 lines: each bookmaker back price on a matched board beside the
 lowest exchange lay price, sorted by a rating this script calculates (the feed sends no rating).
 
-Run: ODDSRELAY_KEY=<your key> python3 main.py --sports tennis
+Run: ODDSRELAY_KEY=<your key> python3 main.py --sports soccer_english_premier_league --markets h2h \
+         --bookmakers bet365 --exchanges smarkets
 """
 from __future__ import annotations
 

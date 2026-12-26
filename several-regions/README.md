@@ -18,6 +18,7 @@ python3 main.py --regions us,ca --sports basketball --limit 10 --max-tokens 50
 |---|---|
 | `--regions` | International region codes, comma-separated; `us,global` when left out. `uk` is always asked in its own call |
 | `--sports` | Comma-separated sport keys; `soccer` when left out |
+| `--markets` | Comma-separated market keys, such as `h2h,over_under,handicap`; `h2h` when left out. Horse racing has `outright_winner`, not `h2h` |
 | `--limit` | Events per board; 20 by default |
 | `--max-tokens` | Spend up to this many tokens a call without asking |
 

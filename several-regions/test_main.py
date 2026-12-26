@@ -55,6 +55,7 @@ class SeveralRegionsTest(unittest.TestCase):
         lines, sent = run("--max-tokens", "1000")
         _, _, event = boards()
         self.assertEqual([p["region"] for _, p in sent], ["uk", "uk", "us,global", "us,global"])
+        self.assertEqual({p["markets"] for _, p in sent}, {"h2h"})  # a call that names none pays for every market
         self.assertEqual(sum(event["id"] in line for line in lines), 1)
         # the us book's "away" is the uk reply's home team, and its 2.2 beats the uk books' 1.7
         self.assertTrue(any(f"h2h {event['home_team']}" in line and "2.2" in line and "draftkings (us)" in line

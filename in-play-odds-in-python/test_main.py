@@ -22,17 +22,18 @@ def state(in_play):
 
 
 def run(events, *flags, quote=QUOTE):
-    """main() with get() faked: quote calls answer `quote`, the raw board answers the fixture page, event reads take
-    `events` in turn. time.sleep is faked too."""
+    """main() with get() faked: quote calls answer `quote`, the raw board answers the fixture page, and with an id it
+    takes `events` in turn, None for no event. time.sleep is faked too."""
     sent, left, out = [], list(events), io.StringIO()
 
     def fake_get(path, params, headers=None):
         sent.append((path, params))
         if params.get("quote"):
             return 200, {}, quote
-        if path == "/v2/odds/raw":
+        if "eventIds" not in params:
             return 200, {}, PAGE
-        return 200, {}, left.pop(0)
+        event = left.pop(0)
+        return 200, {}, {"data": [event] if event else []}
     argv = ["main.py", *flags]
     with mock.patch.object(main, "get", fake_get), mock.patch("sys.argv", argv), mock.patch("time.sleep"), \
             mock.patch("sys.stdin", io.StringIO()), redirect_stdout(out), redirect_stderr(io.StringIO()):
@@ -47,8 +48,13 @@ class InPlayTest(unittest.TestCase):
         self.assertEqual(len(turns), 1)
         self.assertTrue(turns[0].endswith(f"still {EVENT['id']}"))
         self.assertEqual(sum("in_play=True" in line for line in lines), 2)
-        self.assertEqual(sent[-1][0], f"/v2/odds/event/{EVENT['id']}")
-        self.assertEqual(sent[-1][1]["inPlay"], "include")
+        self.assertEqual(sent[-1], ("/v2/odds/raw", {"region": "uk", "eventIds": EVENT["id"], "markets": "h2h",
+                                                     "inPlay": "include"}))
+
+    def test_a_read_with_no_event_is_said_and_the_loop_goes_on(self):
+        lines, _ = run([state(False), None, state(True)], "--polls", "3")
+        self.assertIn("no venue quotes h2h", lines[1])
+        self.assertTrue(any("gone in play" in line for line in lines[2:]))
 
     def test_prices_line_names_every_venue_on_h2h(self):
         lines, _ = run([state(False)], "--polls", "1")

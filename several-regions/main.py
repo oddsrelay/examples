@@ -11,9 +11,9 @@ import sys
 from api import afford, get
 
 
-def board(region: str, sports: str, limit: int, max_tokens: int | None) -> list[dict]:
+def board(region: str, sports: str, markets: str, limit: int, max_tokens: int | None) -> list[dict]:
     """One raw board for one code or a comma list of international codes, quoted before it is fetched."""
-    params = {"region": region, "sports": sports, "limit": limit}
+    params = {"region": region, "sports": sports, "markets": markets, "limit": limit}
     if not afford(get("/v2/odds/raw", {**params, "quote": "true"})[2], max_tokens):
         sys.exit(f"not fetched: region={region}; narrow --sports or pass --max-tokens")
     return get("/v2/odds/raw", params)[2]["data"]
@@ -51,12 +51,14 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Join the UK & Ireland's raw board with other regions' on the event id.")
     ap.add_argument("--regions", default="us,global", help="international region codes, comma-separated")
     ap.add_argument("--sports", default="soccer", help="comma-separated sport keys")
+    ap.add_argument("--markets", default="h2h", help="comma-separated market keys")
     ap.add_argument("--limit", type=int, default=20, help="events per board")
     ap.add_argument("--max-tokens", type=int, help="spend up to this many tokens a call without asking")
     args = ap.parse_args()
     if "uk" in args.regions.split(","):
         ap.error("--regions takes international codes only: the UK & Ireland is always asked alone")
-    boards = {code: board(code, args.sports, args.limit, args.max_tokens) for code in ("uk", args.regions)}
+    boards = {code: board(code, args.sports, args.markets, args.limit, args.max_tokens)
+              for code in ("uk", args.regions)}
     for row in sorted(merge(boards).values(), key=lambda r: r["event"]["commence_time"]):
         event = row["event"]
         print(f"{event['commence_time']}  {event.get('home_team')} v {event.get('away_team')}  ({event['id']})")

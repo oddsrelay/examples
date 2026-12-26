@@ -9,7 +9,7 @@ flumine-bookmaker-prices, which runs inside flumine (Python 3.10 or later). The 
 |---|---|
 | [oddsmatcher-50](oddsmatcher-50) | Each bookmaker back price on a matched board beside the lowest exchange lay price, sorted by a rating the script calculates. |
 | [odds-screen](odds-screen) | The best back price for each selection across every venue on the raw board, and which venues offer it. |
-| [conditional-polling](conditional-polling) | Polling a board with `ETag` and `If-None-Match`: an unchanged board comes back as an empty `304 Not Modified` that costs nothing. |
+| [conditional-polling](conditional-polling) | Polling a board with `format=bare`, `ETag` and `If-None-Match`: an unchanged board comes back as an empty `304 Not Modified` that costs nothing. |
 | [csv-export](csv-export) | Any matched board written to CSV, one row per back or lay offer. |
 | [historical-odds-in-python](historical-odds-in-python) | One bookmaker's price changes for one event over a window, with the number of moves and any recording gaps. |
 | [in-play-odds-in-python](in-play-odds-in-python) | One football event followed from before kick-off into play: each read prints whether it is in play and every venue's match-result price, under the same event id. |
@@ -38,7 +38,7 @@ Free gives you 50,000 tokens for 14 days from sign-up, with no card, then no tok
 ```sh
 export ODDSRELAY_KEY="your API key"
 cd oddsmatcher-50
-python3 main.py --sports tennis
+python3 main.py --sports soccer_english_premier_league --markets h2h --bookmakers bet365 --exchanges smarkets
 ```
 
 Every script takes `--help`. The [docs](https://oddsrelay.io/docs) cover routes and parameters.

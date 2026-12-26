@@ -13,7 +13,7 @@ python3 main.py --board each-way --out each-way.csv
 | Option | What it does |
 |---|---|
 | `--board` | Any matched board: `standard` (the default), `2up`, `dutching`, `each-way`, `extra-place`, `bog` |
-| `--sports`, `--bookmakers`, `--exchanges`, `--markets` | Filters, passed to the API as given (comma-separated keys) |
+| `--sports`, `--bookmakers`, `--exchanges`, `--markets` | Filters, passed to the API as given (comma-separated keys). On `standard` and `dutching`, a call with no `--markets` pays for every market in the feed |
 | `--region` | One region code, passed as given; the matched boards are served for `uk` only |
 | `--out` | The file to write; `board.csv` by default |
 | `--max-tokens` | Spend up to this many tokens without asking |

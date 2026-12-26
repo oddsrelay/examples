@@ -3,7 +3,8 @@ comes back as an empty 304 Not Modified that costs nothing. It asks for format=b
 envelope's meta times would change the ETag with every new board. Waits at least the reply's
 Cache-Control max-age between polls, and api.get waits out any 429 for as long as Retry-After says.
 
-Run: ODDSRELAY_KEY=<your key> python3 main.py --sports tennis
+Run: ODDSRELAY_KEY=<your key> python3 main.py --sports soccer_english_premier_league --markets h2h \
+         --bookmakers bet365 --exchanges smarkets
 """
 from __future__ import annotations
 
